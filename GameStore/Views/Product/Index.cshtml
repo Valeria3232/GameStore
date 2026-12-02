@@ -1,0 +1,32 @@
+﻿@model IEnumerable<GameStore.Models.Product>
+
+<h2>Список товаров (Панель управления)</h2>
+
+<p>
+    <a href="/Product/Create">[ + Добавить новый товар (ЗАГЛУШКА) ]</a>
+</p>
+
+<table border="1">
+    <tr>
+        <th>Картинка</th> 
+        <th>Название</th>
+        <th>Цена</th>
+        <th>Действия</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <!-- ВОТ ТУТ ВЫВОДИТСЯ КАРТИНКА -->
+            <td>
+                <img src="@item.ImageUrl" width="100" height="100" style="object-fit: cover;" />
+            </td>
+
+            <td>@item.Name</td>
+            <td>@item.Price руб.</td>
+            <td>
+                <a href="#">Добавить в корзину (заглушка)</a> |
+                <a href="/Product/Delete/@item.Id" onclick="return confirm('Удалить этот товар?');">Удалить</a>
+            </td>
+        </tr>
+    }
+</table>

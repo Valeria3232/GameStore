@@ -1,0 +1,23 @@
+﻿@model GameStore.Models.Product
+
+<h2>Добавление товара (ЗАГЛУШКА)</h2>
+
+<form method="post" action="/Product/Create">
+    <p>Название: <input type="text" name="Name" required /></p>
+    <p>Цена: <input type="number" step="0.01" name="Price" required /></p>
+    <p>Описание: <input type="text" name="Description" /></p>
+    
+    <p>Ссылка на картинку (URL): <input type="text" name="ImageUrl" /></p>
+    
+    <p>Категория: 
+        <select name="CategoryId">
+            <option value="1">Экшен</option>
+            <option value="2">Стратегии</option>
+        </select>
+    </p>
+    
+    <button type="submit">Сохранить</button>
+</form>
+
+<br />
+<a href="/Product">← Вернуться к списку товаров</a>
